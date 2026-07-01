@@ -1,0 +1,1 @@
+export const TRANSACTION_FEE_PER_EXCESS = 0.02;
