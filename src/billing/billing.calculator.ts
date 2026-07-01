@@ -32,24 +32,19 @@ export class BillingCalculator {
       billingEnd <= promotionEnds ? subtotal * (account.discountRate / 100) : 0;
 
     const total = subtotal - discount;
+    const round = (value: number): number => Number(value.toFixed(2));
 
     return {
       accountId: account.accountId,
-
       billingPeriod: {
         start: dto.billingPeriodStart,
         end: dto.billingPeriodEnd,
       },
-
-      baseFee,
-
-      transactionFee,
-
-      subtotal,
-
-      discount,
-
-      total,
+      baseFee: round(baseFee),
+      transactionFee: round(transactionFee),
+      subtotal: round(subtotal),
+      discount: round(discount),
+      total: round(total),
     };
   }
 }
